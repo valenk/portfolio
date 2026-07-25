@@ -26,13 +26,16 @@ function seeded(id: string): () => number {
   }
 }
 
-export function scatter(ids: string[], boardWidth: number): Record<string, Pos> {
+// salt reshuffles the whole pile. pass a fresh one per page load to move
+// everything around, or a fixed one to keep it still (e.g. across a resize).
+export function scatter(ids: string[], boardWidth: number, salt: number): Record<string, Pos> {
   const usable = Math.max(0, boardWidth - CARD_W)
   const cols = Math.max(1, Math.floor(usable / COL_W) + 1)
+  const order = shuffle(ids, salt)
   const out: Record<string, Pos> = {}
 
-  ids.forEach((id, i) => {
-    const rnd = seeded(id)
+  order.forEach((id, i) => {
+    const rnd = seeded(`${id}:${salt}`)
     const col = i % cols
     const row = Math.floor(i / cols)
     const jx = (rnd() - 0.5) * COL_W * 0.9
@@ -43,6 +46,18 @@ export function scatter(ids: string[], boardWidth: number): Record<string, Pos> 
   })
 
   return out
+}
+
+// seeded fisher-yates, so which note lands in which slot changes with the salt
+// but is steady while the salt stays the same
+function shuffle(ids: string[], salt: number): string[] {
+  const rnd = seeded(`order:${salt}`)
+  const a = ids.slice()
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1))
+    ;[a[i], a[j]] = [a[j], a[i]]
+  }
+  return a
 }
 
 export function boardHeight(positions: Record<string, Pos>): number {

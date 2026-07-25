@@ -32,6 +32,9 @@ export function WallPage() {
 
   const boardRef = useRef<HTMLDivElement>(null)
   const [boardWidth, setBoardWidth] = useState(0)
+  // fresh every page load, so the pile is laid out differently each visit but
+  // holds still while you're here
+  const [salt] = useState(() => Math.random())
 
   // notes the visitor has dragged, which card is lifted on top, and which one
   // is being held right now (drives the grabbing look)
@@ -84,7 +87,10 @@ export function WallPage() {
     return () => ro.disconnect()
   }, [])
 
-  const base = useMemo(() => scatter(notes.map((n) => n.id), boardWidth), [notes, boardWidth])
+  const base = useMemo(
+    () => scatter(notes.map((n) => n.id), boardWidth, salt),
+    [notes, boardWidth, salt],
+  )
   // a dragged card wins over its scattered spot
   const positions = useMemo(() => ({ ...base, ...moved }), [base, moved])
   // the board is sized to the natural pile, not to wherever you've dragged
