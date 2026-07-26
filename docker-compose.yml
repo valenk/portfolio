@@ -18,9 +18,11 @@ services:
     restart: unless-stopped
     environment:
       # salts the hashed visitor ip. has to be set (see .env.example) or everyone
-      # shares one bucket for the rate limit.
+      # shares one bucket for the rate limit and the one-note-per-person check.
       IP_SALT: ${IP_SALT:?set IP_SALT in .env}
       DB_PATH: /data/notes.db
+      # one note per visitor. set ONE_PER_IP=false in .env to allow repeats.
+      ONE_PER_IP: ${ONE_PER_IP:-true}
     volumes:
       - notes:/data
     expose:
