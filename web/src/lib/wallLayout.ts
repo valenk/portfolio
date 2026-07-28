@@ -1,7 +1,8 @@
-// where each post-it sits on the board. positions are seeded off the note id
-// so a card lands in the same place every render (until the board resizes),
-// instead of jumping around. the columns and rows are tighter than a card so
-// notes overlap a bit, like a real pile, and the board just keeps growing down.
+// works out where each post-it lands on the board. it's a loose grid with a lot
+// of jitter, seeded off a per-load salt so the pile looks different every visit
+// but doesn't jump around while you're on the page. columns and rows are a bit
+// tighter than a card on purpose, so notes overlap like a real pile, and the
+// board just keeps growing downward as more come in.
 
 export const CARD_W = 190
 export const CARD_H = 200

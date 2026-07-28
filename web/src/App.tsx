@@ -30,7 +30,7 @@ function renderPage(path: string) {
 
   if (normalized === '/wall') return <WallPage />
   if (normalized === '/homelab') return <HomeLabPage />
-  // The lab notes index now lives on the HomeLab page; keep /notes resolving.
+  // the lab notes index lives on the homelab page now, but keep old /notes links working
   if (normalized === '/notes') return <HomeLabPage />
   if (normalized.startsWith('/notes/')) {
     return <NotePage slug={normalized.slice('/notes/'.length)} />

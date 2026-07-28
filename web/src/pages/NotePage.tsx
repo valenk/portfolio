@@ -66,5 +66,5 @@ function formatDate(iso: string) {
   return d.toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: '2-digit' })
 }
 
-// Keep types reachable for tooling that follows imports.
+// re-export so other files can grab the Note type from here too
 export type { Note }

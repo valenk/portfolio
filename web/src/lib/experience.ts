@@ -2,9 +2,9 @@ export type Experience = {
   company: string
   role: string
   period: string
-  /** A brief, first-person description of what you do / own in this role. */
+  /** short first-person line on what i actually do here */
   description: string
-  /** Technologies you use here, written like the projects' stack line. Optional. */
+  /** the tech i use here, written like the projects' stack line. optional, fill in later */
   stack?: string
 }
 

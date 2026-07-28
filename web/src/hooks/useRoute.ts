@@ -15,7 +15,7 @@ export function useRoute() {
 
     if (!samePath) {
       window.history.pushState({}, '', url.pathname + url.hash)
-      // Notify every useRoute subscriber that the path changed.
+      // nudge every useRoute caller that the path just changed
       window.dispatchEvent(new PopStateEvent('popstate'))
     }
 

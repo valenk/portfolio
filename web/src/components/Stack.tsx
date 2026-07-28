@@ -9,8 +9,8 @@ import { useReveal } from '../hooks/useReveal'
 const CYCLE_MS = 3500
 const FADE_MS = 220
 
-// Where a "learned this in" source points to. Project names resolve to their
-// project page; HomeLab jumps to its section. Anything else stays plain text.
+// where a "learned this in" tag links off to. project names go to their project
+// page, homelab jumps to its section, anything else just stays plain text.
 const WHERE_LINKS: Record<string, string> = {
   HomeLab: '/#homelab',
   ...Object.fromEntries(PROJECTS.map(p => [p.name, `/projects/${p.slug}`])),

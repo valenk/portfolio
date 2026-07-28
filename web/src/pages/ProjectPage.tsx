@@ -110,7 +110,7 @@ function NotFound() {
   )
 }
 
-// Minimal markdown-ish parser: **bold** and `code`.
+// tiny markdown-ish parser, just enough for **bold** and `code`
 function formatText(text: string): ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g)
   return parts.map((part, i) => {
