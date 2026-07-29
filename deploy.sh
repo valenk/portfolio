@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# pull latest code + tags, rebuild the image with the current version, restart
-git pull --tags origin main
-export APP_VERSION="$(git describe --tags --always --dirty 2>/dev/null || echo dev)"
+# pull latest, rebuild, restart. the version comes from web/package.json now.
+git pull origin main
 
-echo "deploying $APP_VERSION"
+echo "deploying $(grep -m1 '"version"' web/package.json | cut -d'"' -f4)"
 docker compose up -d --build
 docker image prune -f

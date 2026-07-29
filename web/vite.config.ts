@@ -1,4 +1,5 @@
 import { execSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -8,9 +9,11 @@ const git = (cmd: string, fallback: string) => {
   catch { return fallback }
 }
 
-// APP_VERSION/APP_DATE can be passed in at build time (docker, ci) where there
-// is no .git to read. fall back to git locally, then to a sane default.
-const APP_VERSION = process.env.APP_VERSION || git('describe --tags --always --dirty', 'dev')
+// the version in the hero comes straight from web/package.json, so it's the same
+// number everywhere and doesn't depend on git tags or a clean tree. bump it there
+// when i want to cut a new one. APP_VERSION can still override it from ci if needed.
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
+const APP_VERSION = process.env.APP_VERSION || `v${pkg.version}`
 const APP_DATE    = process.env.APP_DATE || git('log -1 --format=%cI', new Date().toISOString())
 
 export default defineConfig({
