@@ -177,19 +177,6 @@ a:hover { color: var(--link-hover); border-bottom-color: currentColor; }
   z-index: 1;
 }
 
-.status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 12px;
-  margin-bottom: 28px;
-  border: 1px solid rgba(var(--accent-rgb), 0.28);
-  background: rgba(var(--accent-rgb), 0.08);
-  border-radius: 0;
-  color: var(--text);
-  font-size: 0.85rem;
-}
-
 .status-dot {
   width: 7px;
   height: 7px;
@@ -224,8 +211,6 @@ a:hover { color: var(--link-hover); border-bottom-color: currentColor; }
   color: var(--dim);
   margin-left: 2px;
 }
-
-.hero-meta-line .status { margin-bottom: 0; }
 
 .name {
   font-family: var(--mono);
@@ -355,8 +340,39 @@ a:hover { color: var(--link-hover); border-bottom-color: currentColor; }
   height: 16px;
 }
 
+/* the fun one: takes you to the wall. accent coloured so it stands apart from
+   the cv button next to it. */
+.hero-wall-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  background: rgba(var(--accent-rgb), 0.08);
+  border: 1px solid var(--accent);
+  border-radius: 0;
+  transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.12s;
+}
+
+.hero-wall-btn:hover {
+  background: rgba(var(--accent-rgb), 0.18);
+  transform: translateY(-2px);
+}
+
+.hero-wall-btn:active { transform: translateY(0); }
+
+.hero-wall-btn .hero-icon {
+  width: 16px;
+  height: 16px;
+}
+
 @media (max-width: 620px) {
-  .hero-cv-btn {
+  .hero-cv-btn,
+  .hero-wall-btn {
     margin-left: 0;
     width: 100%;
     justify-content: center;
@@ -1399,7 +1415,7 @@ a:hover { color: var(--link-hover); border-bottom-color: currentColor; }
   .usage, .note-body { animation: none; }
   .page-fade { animation: none; }
   .card:hover, .job:hover, .feature-card:hover,
-  .hero-cv-btn:hover, .project-action:hover { transform: none; }
+  .hero-cv-btn:hover, .hero-wall-btn:hover, .project-action:hover { transform: none; }
   .usage-where--link::after,
   .projects-more a::after,
   .hero-link-label::after { transition: none; }
