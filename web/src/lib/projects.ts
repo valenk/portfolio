@@ -39,7 +39,7 @@ export const PROJECTS: Project[] = [
     name: 'Portfolio',
     role: 'Solo · Design + build',
     stack: 'React 19 · TypeScript · Vite · CSS',
-    github: 'https://github.com/iamValen/portfolio',
+    github: 'https://github.com/valenk/portfolio',
     status: 'online',
     // liveUrl: 'https://your-domain.com',  // add the deployed URL to make the badge link out
     thumbnail: '/portfolio.png',
@@ -138,7 +138,7 @@ export const PROJECTS: Project[] = [
     name: 'PacketFlow',
     role: 'Full-stack · simulation engine',
     stack: 'React · TS · React Flow · Express · Prisma · PostgreSQL · Docker',
-    github: 'https://github.com/iamValen/packet-flow',
+    github: 'https://github.com/valenk/packet-flow',
     status: 'offline',
     thumbnail: '/packet-flow.png',
     excerpt:

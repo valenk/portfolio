@@ -35,7 +35,7 @@ export function Hero() {
         </a>
         <a
           className="hero-link"
-          href="https://github.com/iamValen"
+          href="https://github.com/valenk"
           target="_blank"
           rel="noreferrer"
         >

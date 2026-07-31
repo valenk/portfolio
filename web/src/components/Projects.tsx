@@ -10,7 +10,7 @@ export function Projects() {
 
       <p className="projects-more">
         More on{' '}
-        <a href="https://github.com/iamValen" target="_blank" rel="noreferrer">
+        <a href="https://github.com/valenk" target="_blank" rel="noreferrer">
           GitHub
         </a>
       </p>
