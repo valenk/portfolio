@@ -1107,6 +1107,18 @@ a:hover { color: var(--link-hover); border-bottom-color: currentColor; }
 
 /* education -------------------------------------------------------- */
 
+/* square brand logo, shared by the experience and education blocks. sharp
+   corners like the rest of the site; contain so a swapped-in logo keeps its
+   shape whatever its ratio. placeholders live in public/logos for now. */
+.logo-mark {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  object-fit: contain;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
 .job {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -1126,10 +1138,16 @@ a:hover { color: var(--link-hover); border-bottom-color: currentColor; }
 .job-head {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 16px;
   flex-wrap: wrap;
   margin-bottom: 6px;
+}
+
+.job-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .job-company {
