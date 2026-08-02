@@ -5,8 +5,10 @@ services:
       target: web
     image: portfolio-web:latest
     restart: unless-stopped
-    expose:
-      - "80"
+    # published on the VM's own network — the proxy VM reaches this over the
+    # DMZ, not through a shared docker network (they're separate hosts now).
+    ports:
+      - "80:80"
     depends_on:
       - api
 
@@ -27,15 +29,6 @@ services:
       - notes:/data
     expose:
       - "8787"
-
-  cloudflared:
-    image: cloudflare/cloudflared:latest
-    restart: unless-stopped
-    command: tunnel --no-autoupdate run
-    environment:
-      TUNNEL_TOKEN: ${TUNNEL_TOKEN}
-    depends_on:
-      - web
 
 volumes:
   notes:

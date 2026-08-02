@@ -42,3 +42,6 @@ server/data/
 # gradle
 server/build/
 server/.gradle/
+
+# ide-compiled java output (vscode/eclipse compile to bin/, gradle to build/)
+server/bin/
