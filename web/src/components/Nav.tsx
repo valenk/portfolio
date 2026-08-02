@@ -30,7 +30,7 @@ export function Nav() {
   return (
     <nav className="nav" aria-label="Sections">
       <div className="nav-inner">
-        <Link to="/#top" className="nav-brand">vk</Link>
+        <Link to="/" className="nav-brand">vk</Link>
         <ul className="nav-list">
           {NAV.map(item =>
             item.kind === 'section' ? (

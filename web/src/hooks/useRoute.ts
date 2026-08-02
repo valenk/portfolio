@@ -34,8 +34,10 @@ export function useRoute() {
       }
       if (samePath) scroll()
       else requestAnimationFrame(() => requestAnimationFrame(scroll))
-    } else if (!samePath) {
-      window.scrollTo(0, 0)
+    } else {
+      // a bare path (like the vk brand -> "/") goes home and to the top,
+      // smoothly when we're already here, instantly when landing from elsewhere
+      window.scrollTo({ top: 0, behavior: samePath ? 'smooth' : 'auto' })
     }
   }, [])
 
