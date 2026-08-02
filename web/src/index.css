@@ -1183,6 +1183,9 @@ a:hover { color: var(--link-hover); border-bottom-color: currentColor; }
 }
 
 .cred {
+  display: flex;
+  align-items: center;
+  gap: 16px;
   padding: 20px 0;
   border-bottom: 1px solid var(--border);
 }

@@ -12,12 +12,18 @@ export function Education() {
   return (
     <Section id="education" title="Education & Certifications">
       <article className="cred">
-        <h3 className="cred-title">BSc Computer Engineering</h3>
-        <p className="cred-meta">University of Algarve · 2023 - 2026 (graduated)</p>
+        <img src="/logos/ualg.png" alt="" className="logo-mark" loading="lazy" />
+        <div className="cred-body">
+          <h3 className="cred-title">BSc Computer Engineering</h3>
+          <p className="cred-meta">University of Algarve · 2023 - 2026 (graduated)</p>
+        </div>
       </article>
       <article className="cred">
-        <h3 className="cred-title">CompTIA Security+</h3>
-        <p className="cred-meta">In progress</p>
+        <img src="/logos/comptia.png" alt="" className="logo-mark" loading="lazy" />
+        <div className="cred-body">
+          <h3 className="cred-title">CompTIA Security+</h3>
+          <p className="cred-meta">In progress</p>
+        </div>
       </article>
 
       <div className="languages-row">
