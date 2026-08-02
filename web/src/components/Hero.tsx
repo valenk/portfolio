@@ -1,5 +1,5 @@
 import { HeroField } from './HeroField'
-import { Link } from './Link'
+import { WallLink } from './WallLink'
 
 function getVersion() {
   return typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'
@@ -13,6 +13,7 @@ export function Hero() {
         <span className="hero-mark" aria-hidden="true">
           vk - <span className="hero-version">{getVersion()}</span>
         </span>
+        <WallLink />
       </div>
 
       <h1 className="name">Valentim Khakhitva</h1>
@@ -56,26 +57,8 @@ export function Hero() {
         >
           <DownloadIcon /> Download CV
         </a>
-        <Link className="hero-wall-btn" to="/wall">
-          <PenIcon /> Leave your mark
-        </Link>
       </div>
     </header>
-  )
-}
-
-function PenIcon() {
-  return (
-    <svg viewBox="0 0 24 24" className="hero-icon" aria-hidden="true">
-      <path
-        d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4 12.5-12.5z"
-        stroke="currentColor"
-        strokeWidth="2"
-        fill="none"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
   )
 }
 
