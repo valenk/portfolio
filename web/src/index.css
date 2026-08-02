@@ -351,6 +351,9 @@ a:hover { color: var(--link-hover); border-bottom-color: currentColor; }
   font-size: 0.78rem;
   letter-spacing: 0.04em;
   color: var(--muted);
+  /* the underline is the sliding ::after below, so keep the anchor's own
+     border-bottom off or the hover draws a second line under the whole link */
+  border-bottom: 0;
   transition: color 0.15s;
 }
 
