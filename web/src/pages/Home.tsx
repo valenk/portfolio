@@ -5,6 +5,7 @@ import { Projects } from '../components/Projects'
 import { HomeLab } from '../components/HomeLab'
 import { Stack } from '../components/Stack'
 import { Education } from '../components/Education'
+import { WallLink } from '../components/WallLink'
 
 export function Home() {
   return (
@@ -17,6 +18,9 @@ export function Home() {
       <Projects />
       <HomeLab />
       <Stack />
+      <div className="home-wall-cta">
+        <WallLink />
+      </div>
     </>
   )
 }

@@ -380,6 +380,15 @@ a:hover { color: var(--link-hover); border-bottom-color: currentColor; }
 .wall-link:hover { color: var(--accent); }
 .wall-link:hover .wall-link-label::after { transform: scaleX(1); }
 
+/* the same link again, centered as a sign off at the foot of the home page */
+.home-wall-cta {
+  margin-top: 72px;
+  text-align: center;
+}
+
+.home-wall-cta .wall-link { font-size: 0.95rem; gap: 9px; }
+.home-wall-cta .wall-link-icon { width: 16px; height: 16px; }
+
 @media (max-width: 620px) {
   .hero-cv-btn {
     margin-left: 0;
