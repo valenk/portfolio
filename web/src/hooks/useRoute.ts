@@ -21,11 +21,16 @@ export function useRoute() {
 
     if (url.hash) {
       const id = url.hash.slice(1)
+      const behavior = samePath ? 'smooth' : 'auto'
       const scroll = () => {
-        document.getElementById(id)?.scrollIntoView({
-          behavior: samePath ? 'smooth' : 'auto',
-          block: 'start',
-        })
+        // #top means the actual top of the page. scrollIntoView respects
+        // scroll-padding-top (the nav height), so it would stop a nav short of
+        // the top - go straight to 0 instead.
+        if (id === 'top') {
+          window.scrollTo({ top: 0, behavior })
+          return
+        }
+        document.getElementById(id)?.scrollIntoView({ behavior, block: 'start' })
       }
       if (samePath) scroll()
       else requestAnimationFrame(() => requestAnimationFrame(scroll))
