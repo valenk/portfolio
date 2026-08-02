@@ -36,8 +36,6 @@ export function WallPage() {
   // holds still while you're here
   const [salt] = useState(() => Math.random())
 
-  // notes the visitor has dragged, which card is lifted on top, and which one
-  // is being held right now (drives the grabbing look)
   const [moved, setMoved] = useState<Record<string, Pos>>({})
   const [frontId, setFrontId] = useState<string | null>(null)
   const [heldId, setHeldId] = useState<string | null>(null)
@@ -76,7 +74,6 @@ export function WallPage() {
     rememberSigned()
   }
 
-  // track the board width so the scatter can spread across it and reflow on resize
   useEffect(() => {
     const el = boardRef.current
     if (!el) return
@@ -91,7 +88,6 @@ export function WallPage() {
     () => scatter(notes.map((n) => n.id), boardWidth, salt),
     [notes, boardWidth, salt],
   )
-  // a dragged card wins over its scattered spot
   const positions = useMemo(() => ({ ...base, ...moved }), [base, moved])
   // the board is sized to the natural pile, not to wherever you've dragged
   // things, so it stays a fixed rectangle you can't drag a note out of

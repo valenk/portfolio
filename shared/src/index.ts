@@ -28,7 +28,6 @@ export const CANVAS = { width: 280, height: 260 }
 // against the dark site.
 export const PAPER_COLORS = ['#f4e9c1', '#e7d4f0', '#cfe8d7', '#d6e4f0', '#f0d9d3'] as const
 
-// pen colours offered in the pad
 export const PEN_COLORS = ['#1a1a1a', '#2f6fb0', '#b04a3f', '#3f7d4f'] as const
 
 // guard rails so one note can't be enormous or used to hammer the server
