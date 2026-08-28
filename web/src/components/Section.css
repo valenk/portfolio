@@ -1,0 +1,39 @@
+/* each section climbs up from below and grows the last hair into place as it
+   scrolls into view (fired once by the intersection observer) */
+.section {
+  padding-top: clamp(128px, 17vh, 232px);
+  scroll-margin-top: calc(var(--nav-h) + 24px);
+  opacity: 0;
+  transform: translateY(52px) scale(0.97);
+  transition: opacity 0.6s ease-out, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.section--shown { opacity: 1; transform: none; }
+
+.section-title {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 32px;
+  color: var(--text);
+}
+
+.section-body p + p { margin-top: 14px; }
+
+/* the big rounded display headings (Work / Projects / Studies / Stack) */
+.section-display-title {
+  font-family: var(--rounded);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 7vw, 4.4rem);
+  letter-spacing: 0.015em;
+  line-height: 1;
+  text-align: center;
+  color: #fff;
+  margin: 0 0 34px;
+}
+
+.section-display-title--left { text-align: left; }
+
+@media (prefers-reduced-motion: reduce) {
+  .section { transition: none; opacity: 1; transform: none; }
+}

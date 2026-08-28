@@ -1,6 +1,8 @@
 package dev.valen.wall;
 
 import jakarta.servlet.http.HttpServletRequest;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +22,8 @@ import java.util.Map;
 @RestController
 @RequestMapping("/api")
 class NoteController {
+
+    private static final Logger log = LoggerFactory.getLogger(NoteController.class);
 
     private final NoteRepository notes;
     private final RateLimiter rateLimiter;
@@ -83,6 +87,14 @@ class NoteController {
     @ExceptionHandler(HttpMessageNotReadableException.class)
     ResponseEntity<?> onUnreadable(HttpMessageNotReadableException e) {
         return error(HttpStatus.BAD_REQUEST, "bad body");
+    }
+
+    // anything unexpected: log it server-side, hand the client a plain message
+    // rather than a stack trace.
+    @ExceptionHandler(Exception.class)
+    ResponseEntity<?> onUnexpected(Exception e) {
+        log.error("unexpected error handling request", e);
+        return error(HttpStatus.INTERNAL_SERVER_ERROR, "something went wrong");
     }
 
     private static ResponseEntity<Object> error(HttpStatus status, String message) {

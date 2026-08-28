@@ -1,0 +1,86 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: var(--nav-h);
+  z-index: 50;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+/* clear over the hero; gains a blurred bar once you scroll past it (and always
+   on inner pages, where content starts at the top) */
+.nav--scrolled {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
+  border-bottom-color: rgba(255, 255, 255, 0.06);
+}
+
+.nav-inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  height: 100%;
+  padding: 0 clamp(20px, 5vw, 56px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.nav-brand {
+  font-family: var(--display);
+  font-size: 1.55rem;
+  line-height: 1;
+  color: var(--text);
+  letter-spacing: 0.02em;
+  border-bottom: 0;
+  transition: color 0.15s;
+}
+
+.nav-brand:hover { color: var(--accent); border-bottom: 0; }
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding: 6px 10px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border-bottom: 0;
+  transition: color 0.15s;
+}
+
+.nav-link:hover {
+  color: var(--text);
+  border-bottom: 0;
+}
+
+.nav-link--active,
+.nav-link--active:hover {
+  color: var(--text);
+}
+
+/* a small orange tick under the active section instead of a filled pill */
+.nav-link--active::after {
+  content: '';
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 1px;
+  height: 2px;
+  background: var(--accent);
+}
+
+@media (max-width: 620px) {
+  .nav-list { display: none; }
+}

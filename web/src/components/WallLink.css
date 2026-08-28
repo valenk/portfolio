@@ -1,0 +1,46 @@
+/* "leave your mark" link over to the wall. a quiet text link with a pencil that
+   underlines on hover, same idea as the hero links. used in the hero meta line
+   and again at the bottom of the home page. */
+.wall-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  /* the underline is the sliding ::after below, so keep the anchor's own
+     border-bottom off or the hover draws a second line under the whole link */
+  border-bottom: 0;
+  transition: color 0.15s;
+}
+
+.wall-link-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.wall-link-label {
+  position: relative;
+}
+
+.wall-link-label::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+}
+
+.wall-link:hover { color: var(--accent); }
+.wall-link:hover .wall-link-label::after { transform: scaleX(1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .wall-link-label::after { transition: none; }
+}

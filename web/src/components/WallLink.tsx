@@ -1,5 +1,6 @@
 import { cn } from '../lib/cn'
 import { Link } from './Link'
+import './WallLink.css'
 
 // a small "leave your mark" link over to the wall. lives up in the hero and
 // again at the foot of the home page. underlines on hover like the other links.

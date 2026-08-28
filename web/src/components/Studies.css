@@ -1,0 +1,99 @@
+/* rows laid out like the svg (title | crest | meta) with the languages centered
+   underneath */
+.studies { position: relative; }
+.studies .section-body { position: relative; z-index: 1; }
+
+.cred {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cred:last-of-type { border-bottom: 0; }
+
+.cred-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.cred-meta {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.studies .cred {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(16px, 4vw, 52px);
+  padding: 28px 8px;
+  background: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.studies .cred-title { margin-bottom: 0; }
+.studies .cred-meta { font-size: 0.95rem; color: var(--muted); }
+
+/* the real crest/badge, no framing box */
+.cred-logo {
+  width: 58px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.languages-row {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--border);
+}
+
+/* the language pills sit centered under the credentials, like the svg */
+.studies .languages-row {
+  margin-top: 40px;
+  padding-top: 32px;
+  text-align: center;
+}
+.studies .languages { justify-content: center; }
+
+.languages {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.language {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.88rem;
+  transition: border-color 0.15s;
+}
+
+.language:hover { border-color: var(--border-strong); }
+
+.language-name {
+  color: var(--text);
+  font-weight: 500;
+}
+
+.language-level {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: lowercase;
+}
+
+.language-level::before {
+  content: '·';
+  margin-right: 6px;
+  color: var(--dim);
+}

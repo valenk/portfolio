@@ -1,64 +1,110 @@
-import { HeroField } from './HeroField'
 import { WallLink } from './WallLink'
-
-function getVersion() {
-  return typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : 'dev'
-}
+import { Link } from './Link'
+import { LAB, labAge } from '../lib/lab'
+import './Hero.css'
 
 export function Hero() {
   return (
     <header id="top" className="hero">
-      <HeroField />
-      <div className="hero-meta-line">
-        <span className="hero-mark" aria-hidden="true">
-          vk - <span className="hero-version">{getVersion()}</span>
-        </span>
-        <WallLink />
-      </div>
+      <div className="hero-sky" aria-hidden="true" />
 
-      <h1 className="name">Valentim Khakhitva</h1>
-      <p className="role">
-        Junior SWE | DevOps | Infrastructure Engineer
-        <span className="role-sep">-</span>
-        Faro, Portugal
-      </p>
+      <div className="hero-inner">
+        <div className="hero-meta-line">
+          <WallLink />
+        </div>
 
-      <p className="lede">
-        Just graduated <em className="hl">Computer Engineering</em> at the
-        University of Algarve. Joining <em className="hl">Deloitte</em> as a
-        Programmer. My time goes to the{' '}
-        <em className="hl">homelab</em>, side projects and learning.
-      </p>
+        <div className="hero-cols">
+          <div className="hero-lead">
+            <h1 className="name">
+              <span className="name-hl">Valen</span>tim
+              <span className="name-surname">Lazenko Khakhitva</span>
+            </h1>
+            <p className="role">
+              Junior SWE | DevOps | Infrastructure Engineer
+              <span className="role-sep">-</span>
+              Faro, Portugal
+            </p>
 
-      <div className="hero-actions">
-        <a className="hero-link" href="mailto:valentimk04@gmail.com">
-          <MailIcon /> <span className="hero-link-label">Email</span>
-        </a>
-        <a
-          className="hero-link"
-          href="https://github.com/valenk"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <GitHubIcon /> <span className="hero-link-label">GitHub</span>
-        </a>
-        <a
-          className="hero-link"
-          href="https://linkedin.com/in/valentim-khakhitva"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <LinkedInIcon /> <span className="hero-link-label">LinkedIn</span>
-        </a>
-        <a
-          className="hero-cv-btn"
-          href="/valentim-cv-en.pdf"
-          download
-        >
-          <DownloadIcon /> Download CV
-        </a>
+            <p className="lede">
+              Just graduated <em className="hl">Computer Engineering</em> at the
+              University of Algarve, now joining <em className="hl">Deloitte</em>.
+              The rest of my time goes to the <em className="hl">homelab</em> and
+              side projects.
+            </p>
+
+            <div className="hero-actions">
+              <div className="hero-socials">
+                <a className="hero-link" href="mailto:valentimk04@gmail.com">
+                  <MailIcon /> <span className="hero-link-label">Email</span>
+                </a>
+                <a
+                  className="hero-link"
+                  href="https://github.com/valenk"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <GitHubIcon /> <span className="hero-link-label">GitHub</span>
+                </a>
+                <a
+                  className="hero-link"
+                  href="https://linkedin.com/in/valentim-khakhitva"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <LinkedInIcon /> <span className="hero-link-label">LinkedIn</span>
+                </a>
+              </div>
+              <a className="hero-cv-btn" href="/valentim-cv-en.pdf" download>
+                <DownloadIcon /> Download CV
+              </a>
+            </div>
+          </div>
+
+          <HeroSignals />
+        </div>
       </div>
     </header>
+  )
+}
+
+// the live-ish stats panel on the right. only "running" is computed; the rest
+// are hand-kept in lib/lab.ts and deliberately say nothing about the lab's
+// insides. the whole thing links through to the homelab page, cursor chip,
+// static arrow and all — the arrow stays put so it reads as a link on touch
+// too, where there's no hover to reveal the cursor chip.
+function HeroSignals() {
+  return (
+    <Link to="/homelab" className="hero-signals" aria-label="Open the homelab page" data-cursor="light">
+      <div className="signals-head">
+        <span className="signals-status">
+          <span className="signals-ports" aria-hidden="true">
+            <span className="signals-port" />
+            <span className="signals-port" />
+            <span className="signals-port" />
+          </span>
+          stats
+        </span>
+        <span className="signals-arrow" aria-hidden="true">›</span>
+      </div>
+      <dl className="signals-list">
+        <div className="signals-row">
+          <dt>running</dt>
+          <dd>{labAge()}</dd>
+        </div>
+        <div className="signals-row">
+          <dt>services</dt>
+          <dd>{LAB.services}</dd>
+        </div>
+        <div className="signals-row">
+          <dt>hosts</dt>
+          <dd>{LAB.hosts}</dd>
+        </div>
+        <div className="signals-row">
+          <dt>edge</dt>
+          <dd>{LAB.edge}</dd>
+        </div>
+      </dl>
+    </Link>
   )
 }
 

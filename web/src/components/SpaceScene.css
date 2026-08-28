@@ -1,0 +1,54 @@
+/* a full-bleed layer inside the scrolling body. the plane and the falling man
+   are positioned by js each scroll frame (see SpaceScene.tsx); inert and hidden
+   from screen readers. */
+.scene {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  margin-left: -50vw;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* same full-bleed box as .scene, but above the sections (z-index: 1) instead of
+   below them — this is the man's own layer so he reads in front as he falls */
+.scene-fg {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  margin-left: -50vw;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.scene-plane,
+.scene-man {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0; /* js drives transform + opacity */
+  will-change: transform, opacity;
+}
+
+.scene-plane { width: clamp(190px, 26vw, 350px); }
+.scene-man { width: clamp(88px, 12vw, 148px); }
+
+/* the gliding plane lives in the wide side margins on desktop and steps aside on
+   a phone; the falling man stays (smaller) so he's still visible through Studies */
+@media (max-width: 900px) {
+  .scene-plane { width: 190px; opacity: 0.5 !important; }
+}
+@media (max-width: 620px) {
+  .scene-plane { display: none; }
+  .scene-man { width: 66px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-man { display: none; }
+}

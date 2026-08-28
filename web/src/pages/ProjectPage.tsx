@@ -18,9 +18,9 @@ export function ProjectPage({ slug }: { slug: string }) {
   if (!project) return <NotFound />
 
   return (
-    <article className="page">
+    <article className="page page--narrow">
       <header className="page-head">
-        <Link to="/projects" className="back-link"><span className="arrow">←</span> all projects</Link>
+        <Link to="/projects" className="back-link"><span className="arrow">‹</span> all projects</Link>
         <h1 className="page-title">{project.name}</h1>
         <div className="project-page-status">
           <ProjectStatus status={project.status} liveUrl={project.liveUrl} />
@@ -88,10 +88,10 @@ export function ProjectPage({ slug }: { slug: string }) {
 
       <nav className="page-pager" aria-label="Projects navigation">
         {prev
-          ? <Link to={`/projects/${prev.slug}`} className="pager-link"><span className="arrow">←</span> {prev.name}</Link>
+          ? <Link to={`/projects/${prev.slug}`} className="pager-link"><span className="arrow">‹</span> {prev.name}</Link>
           : <span />}
         {next
-          ? <Link to={`/projects/${next.slug}`} className="pager-link pager-link--next">{next.name} <span className="arrow">→</span></Link>
+          ? <Link to={`/projects/${next.slug}`} className="pager-link pager-link--next">{next.name} <span className="arrow">›</span></Link>
           : <span />}
       </nav>
     </article>
@@ -100,9 +100,9 @@ export function ProjectPage({ slug }: { slug: string }) {
 
 function NotFound() {
   return (
-    <article className="page">
+    <article className="page page--narrow">
       <header className="page-head">
-        <Link to="/projects" className="back-link"><span className="arrow">←</span> all projects</Link>
+        <Link to="/projects" className="back-link"><span className="arrow">‹</span> all projects</Link>
         <h1 className="page-title">Project not found</h1>
         <p className="page-lede">That slug doesn't match anything.</p>
       </header>

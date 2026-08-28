@@ -1,0 +1,411 @@
+/* the hero is pinned to the viewport and the page scrolls up over it: just the
+   sky gradient and the copy, no js needed to drive it. */
+.hero {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  z-index: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* blue at the top fading to near-black by the bottom, so it meets the black
+   body flush with nothing to flicker at the seam */
+.hero-sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(to bottom, var(--hero-blue) 0%, var(--hero-blue) 42%, #060912 92%);
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + 52px) clamp(20px, 5vw, 56px) 0;
+}
+
+.hero-meta-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+/* the display name in Racing Sans One; the surname a size down under it */
+.name {
+  font-family: var(--display);
+  font-size: clamp(3.2rem, 10vw, 6.6rem);
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+  margin-bottom: 6px;
+  color: #fff;
+  text-transform: none;
+}
+
+/* "Valen" only reads as text-selected on hover of the name — dark on a grey
+   block, sharp corners like every other container on the site */
+.name-hl {
+  color: inherit;
+  background: transparent;
+  padding: 0 0.03em;
+  margin: 0 0.02em 0 0;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  transition: color 0.18s ease, background 0.18s ease;
+}
+
+.name:hover .name-hl {
+  color: #14161c;
+  background: #c7cbd4;
+}
+
+.name-surname {
+  display: block;
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 3.2vw, 2.2rem);
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 24px;
+}
+
+.role-sep {
+  color: var(--dim);
+  margin: 0 10px;
+}
+
+/* over the blue, so the body copy runs a touch brighter than on black */
+.lede {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.86);
+  max-width: 68ch;
+  margin-top: 26px;
+}
+
+.role {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.62);
+  letter-spacing: 0.01em;
+  margin-bottom: 0;
+}
+
+/* highlighted words: orange on the black sections, bright white on the blue hero */
+.hl {
+  font-style: normal;
+  font-weight: 600;
+  color: var(--accent);
+  background: none;
+  padding: 0;
+}
+
+.hero .hl { color: #fff; }
+
+/* content on the left, the stats panel on the right; stacks to one column once
+   there isn't room for both side by side */
+.hero-cols {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.hero-lead { flex: 1 1 auto; min-width: 0; }
+
+@media (max-width: 900px) {
+  .hero-cols { flex-direction: column; }
+  .hero-signals { width: 100%; margin-top: 32px; }
+}
+
+/* the socials sit on their own row, the cv button drops below, both left-aligned */
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.hero-socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.hero-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.hero-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text);
+  border-bottom: 0;
+  padding: 4px 0;
+  transition: color 0.15s;
+}
+
+.hero-link-label {
+  position: relative;
+}
+
+.hero-link-label::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+}
+
+.hero-link:hover {
+  color: var(--link);
+  border-bottom: 0;
+}
+
+.hero-link:hover .hero-link-label::after { transform: scaleX(1); }
+
+.hero-link + .hero-link::before {
+  content: '|';
+  color: var(--dim);
+  margin-right: 16px;
+  font-weight: 300;
+}
+
+/* an outline pill that inverts to a solid fill on hover — no lift, just the
+   letters and the background swapping places */
+.hero-cv-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  align-self: flex-start; /* left-aligned, on its own row under the socials */
+  padding: 9px 18px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--link);
+  background: rgba(var(--link-rgb), 0.06);
+  border: 1px solid var(--link);
+  border-radius: 0;
+  border-bottom-color: var(--link);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.hero-cv-btn:hover {
+  background: var(--link);
+  color: #0b0d12;
+  border-color: var(--link);
+  border-bottom-color: var(--link);
+}
+
+.hero-cv-btn .hero-icon {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 620px) {
+  .hero-cv-btn {
+    margin-left: 0;
+    width: 100%;
+    justify-content: center;
+    margin-top: 6px;
+    padding: 12px 18px;
+  }
+}
+
+/* hero tuned for the blue sky: the meta link sits top-right, socials read white,
+   and the cv button goes glassy so it stands on the blue */
+.hero .hero-meta-line { margin-bottom: 20px; justify-content: flex-end; }
+.hero .wall-link { color: rgba(255, 255, 255, 0.72); }
+.hero .wall-link:hover { color: #fff; }
+
+.hero-actions { margin-top: 36px; }
+.hero .hero-link { color: #fff; }
+.hero .hero-link:hover { color: #fff; }
+.hero .hero-link:hover .hero-link-label::after { background: #fff; }
+.hero .hero-link + .hero-link::before { color: rgba(255, 255, 255, 0.4); }
+
+.hero .hero-cv-btn {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.55);
+  border-bottom-color: rgba(255, 255, 255, 0.55);
+}
+.hero .hero-cv-btn:hover {
+  color: #123aae;
+  background: #fff;
+  border-color: #fff;
+  border-bottom-color: #fff;
+}
+
+/* the homelab stats panel: a terminal-ish readout that anchors the right side
+   of the hero and links through to the homelab page. sharp corners, mono,
+   sits on the blue with a faint glass fill; brightens on hover, no lift. */
+.hero-signals {
+  display: block;
+  flex: 0 0 auto;
+  width: 420px;
+  margin-top: 6px;
+  padding: 32px 34px 34px;
+  font-family: var(--mono);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* cancel the global anchor underline */
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.hero-signals:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.signals-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.85);
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.signals-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* three little "ethernet port" leds. idle, they blink out of sync like real
+   link lights; hovering the panel snaps them into a deliberate 1-2-3 chase. */
+.signals-ports { display: inline-flex; gap: 5px; }
+
+.signals-port {
+  width: 7px;
+  height: 7px;
+  background: #f2ff3d;
+  box-shadow: 0 0 5px 1px rgba(242, 255, 61, 0.65);
+  animation: port-idle 2.2s ease-in-out infinite;
+}
+
+.signals-port:nth-child(1) { animation-delay: 0s; }
+.signals-port:nth-child(2) { animation-delay: 0.6s; }
+.signals-port:nth-child(3) { animation-delay: 1.3s; }
+
+@keyframes port-idle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+@keyframes port-chase {
+  0%, 100% { opacity: 0.2; }
+  10% { opacity: 1; }
+  20% { opacity: 0.2; }
+}
+
+.hero-signals:hover .signals-port {
+  animation: port-chase 1.5s ease-in-out infinite;
+}
+.hero-signals:hover .signals-port:nth-child(1) { animation-delay: 0s; }
+.hero-signals:hover .signals-port:nth-child(2) { animation-delay: 0.5s; }
+.hero-signals:hover .signals-port:nth-child(3) { animation-delay: 1s; }
+
+/* a static arrow, not just the hover-only cursor chip, so touch visitors can
+   tell the panel is a link through to the homelab too */
+.signals-arrow {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 1.1em;
+  transition: color 0.15s, transform 0.15s;
+}
+.hero-signals:hover .signals-arrow { color: #fff; transform: translateX(3px); }
+
+.signals-list { display: flex; flex-direction: column; gap: 22px; }
+
+.signals-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.signals-row dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.signals-row dd {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #fff;
+  text-align: right;
+}
+
+@media (max-width: 620px) {
+  .name { font-size: clamp(2.6rem, 15vw, 4rem); }
+  .hero-signals { padding: 24px 24px 26px; }
+}
+
+/* the spacer reserves one screen of scroll so the fixed hero is visible before
+   the page climbs over it. the body is opaque so it fully covers the hero, and
+   it's the positioning context for the space scene layered inside it. */
+.hero-spacer {
+  height: 100dvh;
+  margin-top: calc(-1 * (var(--nav-h) + 64px)); /* cancel the container's top pad */
+}
+
+.home-body {
+  position: relative;
+  z-index: 1;
+  background: var(--bg);
+}
+
+/* the column is only --maxw wide, so paint the black out to the viewport edges
+   as well — otherwise the pinned hero shows through the side margins */
+.home-body::before {
+  content: '';
+  position: absolute;
+  top: -2px; /* overlap the hero seam so no blue can flicker through it on scroll */
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  z-index: -1;
+  background: var(--bg);
+}
+
+.home-body > section,
+.home-body > .footer {
+  position: relative;
+  z-index: 1; /* sit above the scene */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-link-label::after { transition: none; }
+  .signals-port, .hero-signals:hover .signals-port { animation: none; opacity: 0.9; }
+  .signals-arrow, .hero-signals:hover .signals-arrow { transition: none; transform: none; }
+}

@@ -10,9 +10,9 @@ export function HomeLabPage() {
   }, [])
 
   return (
-    <article className="page">
+    <article className="page page--narrow">
       <header className="page-head">
-        <Link to="/#homelab" className="back-link"><span className="arrow">←</span> back to portfolio</Link>
+        <Link to="/#homelab" className="back-link"><span className="arrow">‹</span> back to portfolio</Link>
         <h1 className="page-title">HomeLab</h1>
         <div className="status-line">
           <span className="status-dot" />
@@ -95,7 +95,6 @@ export function HomeLabPage() {
                 </div>
                 <h3 className="note-title">{n.title}</h3>
                 <p className="note-excerpt">{n.excerpt}</p>
-                <span className="note-toggle">read <span className="arrow">→</span></span>
               </Link>
             </li>
           ))}

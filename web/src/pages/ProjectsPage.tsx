@@ -10,9 +10,9 @@ export function ProjectsPage() {
   }, [])
 
   return (
-    <article className="page">
+    <article className="page page--narrow">
       <header className="page-head">
-        <Link to="/#top" className="back-link"><span className="arrow">←</span> back to portfolio</Link>
+        <Link to="/#top" className="back-link"><span className="arrow">‹</span> back to portfolio</Link>
         <h1 className="page-title">Projects</h1>
         <p className="page-lede">
           Things I've built, each with its own case study.

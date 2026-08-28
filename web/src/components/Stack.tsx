@@ -49,7 +49,7 @@ export function Stack() {
   }
 
   return (
-    <Section id="stack" title="Stack">
+    <Section id="stack" title="Stack" display align="left">
       <ul className="tags" ref={ref}>
         {SKILLS.map((s, i) => (
           <li key={s.name}>

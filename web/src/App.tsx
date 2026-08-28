@@ -1,5 +1,6 @@
 import { Nav } from './components/Nav'
 import { Footer } from './components/Footer'
+import { CursorReader } from './components/CursorReader'
 import { Home } from './pages/Home'
 import { HomeLabPage } from './pages/HomeLabPage'
 import { NotePage } from './pages/NotePage'
@@ -11,15 +12,19 @@ import { useRoute } from './hooks/useRoute'
 export default function App() {
   const { path } = useRoute()
   const pageKey = path.replace(/\/$/, '') || '/'
+  const onHome = pageKey === '/'
 
   return (
     <>
       <Nav />
+      <CursorReader />
       <main className="container">
         <div key={pageKey} className="page-fade">
           {renderPage(path)}
         </div>
-        <Footer />
+        {/* home renders its own footer inside the opaque body that covers the
+           pinned hero; other pages get it here */}
+        {!onHome && <Footer />}
       </main>
     </>
   )

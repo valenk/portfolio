@@ -1,0 +1,386 @@
+/* home grid: compact cards + a wide homelab card ------------------- */
+
+.pgrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+@media (min-width: 560px) { .pgrid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 820px) { .pgrid { grid-template-columns: repeat(3, 1fr); } }
+
+.pcard {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.16s, background 0.16s, transform 0.16s;
+}
+
+.pcard:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  color: var(--text);
+  transform: translateY(-3px);
+}
+
+/* the gradient shows through if a screenshot is missing, so a card never looks
+   broken while the real thumbnails get added. */
+.pcard-thumb {
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a2233, #0c0f16 70%);
+  border-bottom: 1px solid var(--border);
+}
+
+.pcard-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0.7;
+  transition: opacity 0.3s ease, transform 0.5s ease;
+}
+
+.pcard:hover .pcard-thumb img { opacity: 1; transform: scale(1.03); }
+
+.pcard-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+
+.pcard-title {
+  font-family: var(--rounded);
+  font-weight: 600;
+  font-size: 1.15rem;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pcard-blurb { color: var(--muted); font-size: 0.88rem; line-height: 1.55; }
+
+/* the homelab spans the full row, thumbnail beside the copy */
+.homelab-card {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 1fr;
+}
+.homelab-card .pcard-thumb { aspect-ratio: auto; height: 100%; border-bottom: 0; border-right: 1px solid var(--border); }
+.homelab-card .pcard-body { padding: 24px 26px; gap: 10px; justify-content: center; }
+.homelab-card .pcard-title { font-size: 1.35rem; }
+.homelab-card .pcard-blurb { font-size: 0.92rem; max-width: 58ch; }
+
+.homelab-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--green);
+}
+
+@media (max-width: 620px) {
+  .homelab-card { grid-template-columns: 1fr; }
+  .homelab-card .pcard-thumb { aspect-ratio: 16 / 9; border-right: 0; border-bottom: 1px solid var(--border); }
+}
+
+.projects-more {
+  margin-top: 26px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.projects-more a {
+  position: relative;
+  color: var(--link);
+  border-bottom: 0;
+}
+
+.projects-more a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.28s ease;
+}
+
+.projects-more a:hover { color: var(--link-hover); border-bottom: 0; }
+.projects-more a:hover::after { transform: scaleX(1); }
+
+/* full project card, reused on the project page ------------------- */
+
+.project {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 26px 28px 22px;
+  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+
+.project:hover {
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
+  transform: translateY(-2px);
+}
+
+.project + .project { margin-top: 14px; }
+
+.project-thumb {
+  display: block;
+  margin: -26px -28px 22px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-thumb img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  object-position: top center;
+  opacity: 0.42;
+  filter: saturate(0.85);
+  transition: opacity 0.3s ease, filter 0.3s ease, transform 0.5s ease;
+}
+
+.project:hover .project-thumb img {
+  opacity: 0.82;
+  filter: saturate(1);
+  transform: scale(1.02);
+}
+
+.project-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.project-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.project-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+
+.project-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--dim);
+  flex-shrink: 0;
+}
+
+.project-status--online { color: var(--green); }
+
+.project-status--online .project-status-dot {
+  background: var(--green);
+  box-shadow: 0 0 0 3px rgba(var(--green-rgb), 0.2);
+}
+
+.project-status-link { border-bottom: 0; }
+.project-status-link:hover .project-status { color: var(--link-hover); }
+
+.project-page-status { margin-top: 12px; }
+
+.project-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.project-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.project-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  border-bottom-color: var(--border-strong);
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+/* an invert fill on hover instead of a lift — the letters and the background
+   swap places, nothing moves */
+.project-action:hover {
+  color: var(--bg);
+  background: var(--text);
+  border-color: var(--text);
+  border-bottom-color: var(--text);
+}
+
+.project-action--primary {
+  color: var(--link);
+  background: rgba(var(--link-rgb), 0.06);
+  border-color: var(--link);
+  border-bottom-color: var(--link);
+  margin-left: auto;
+}
+
+.project-action--primary:hover {
+  color: var(--bg);
+  background: var(--link);
+  border-color: var(--link);
+  border-bottom-color: var(--link);
+}
+
+.project-action-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.project-role {
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.project-desc {
+  color: var(--text);
+  margin-bottom: 22px;
+}
+
+.project-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.project-stack {
+  font-family: var(--mono);
+  color: var(--link);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+}
+
+/* project page extras --------------------------------------------- */
+
+.project-page-role {
+  color: var(--muted);
+  margin-top: 8px;
+}
+
+.project-page-stack {
+  font-family: var(--mono);
+  color: var(--link);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  margin-top: 10px;
+  margin-bottom: 8px;
+}
+
+.project-page-metrics {
+  margin-top: 32px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-page-links { margin-top: 18px; }
+
+.page-lede.project-page-lede { color: var(--text); }
+
+.project-section { margin-top: 48px; }
+
+.project-section-heading {
+  font-family: var(--mono);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--link);
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hl-keyword {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.hl-code {
+  font-family: var(--mono);
+  font-size: 1.05em;
+  color: var(--link);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 0 6px;
+  border-radius: 3px;
+}
+
+.project-screenshots {
+  display: grid;
+  gap: 28px;
+  margin: 36px 0 12px;
+}
+
+.project-screenshot { margin: 0; }
+
+.project-section-screenshot { margin-top: 22px; }
+
+.project-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.project-screenshot figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcard:hover { transform: none; }
+  .projects-more a::after { transition: none; }
+}

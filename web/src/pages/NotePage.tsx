@@ -16,9 +16,9 @@ export function NotePage({ slug }: { slug: string }) {
   if (!note) return <NotFound />
 
   return (
-    <article className="page">
+    <article className="page page--narrow">
       <header className="page-head">
-        <Link to="/homelab#notes" className="back-link"><span className="arrow">←</span> all notes</Link>
+        <Link to="/homelab#notes" className="back-link"><span className="arrow">‹</span> all notes</Link>
         <div className="note-meta">
           <time className="note-date" dateTime={note.date}>
             {formatDate(note.date)}
@@ -39,10 +39,10 @@ export function NotePage({ slug }: { slug: string }) {
 
       <nav className="page-pager" aria-label="Notes navigation">
         {prev
-          ? <Link to={`/notes/${prev.slug}`} className="pager-link"><span className="arrow">←</span> {prev.title}</Link>
+          ? <Link to={`/notes/${prev.slug}`} className="pager-link"><span className="arrow">‹</span> {prev.title}</Link>
           : <span />}
         {next
-          ? <Link to={`/notes/${next.slug}`} className="pager-link pager-link--next">{next.title} <span className="arrow">→</span></Link>
+          ? <Link to={`/notes/${next.slug}`} className="pager-link pager-link--next">{next.title} <span className="arrow">›</span></Link>
           : <span />}
       </nav>
     </article>
@@ -51,9 +51,9 @@ export function NotePage({ slug }: { slug: string }) {
 
 function NotFound() {
   return (
-    <article className="page">
+    <article className="page page--narrow">
       <header className="page-head">
-        <Link to="/homelab#notes" className="back-link"><span className="arrow">←</span> all notes</Link>
+        <Link to="/homelab#notes" className="back-link"><span className="arrow">‹</span> all notes</Link>
         <h1 className="page-title">Note not found</h1>
         <p className="page-lede">That slug doesn't match anything in the lab notes.</p>
       </header>

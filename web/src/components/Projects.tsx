@@ -2,11 +2,15 @@ import { PROJECTS, type Project } from '../lib/projects'
 import { Section } from './Section'
 import { Link } from './Link'
 import { cn } from '../lib/cn'
+import './Projects.css'
 
 export function Projects() {
   return (
-    <Section id="projects" title="Projects">
-      {PROJECTS.map(p => <ProjectCard key={p.slug} project={p} />)}
+    <Section id="projects" title="Projects" display>
+      <div className="pgrid">
+        {PROJECTS.map(p => <CompactCard key={p.slug} project={p} />)}
+        <HomelabCard />
+      </div>
 
       <p className="projects-more">
         More on{' '}
@@ -15,6 +19,64 @@ export function Projects() {
         </a>
       </p>
     </Section>
+  )
+}
+
+// first sentence of the excerpt, trimmed so the compact cards stay even
+function shortBlurb(text: string) {
+  const firstStop = text.indexOf('. ')
+  const s = firstStop > 40 ? text.slice(0, firstStop + 1) : text
+  return s.length > 120 ? s.slice(0, 117).trimEnd() + '…' : s
+}
+
+// small thumbnail-topped card for the home grid; the whole thing links through
+// to the project's case study. a broken thumbnail just falls back to the
+// gradient behind it instead of an image-not-found box.
+function CompactCard({ project }: { project: Project }) {
+  return (
+    <Link
+      to={`/projects/${project.slug}`}
+      className="pcard"
+      aria-label={`Open ${project.name}`}
+      data-cursor="read"
+    >
+      <div className="pcard-thumb">
+        {project.thumbnail && (
+          <img
+            src={project.thumbnail}
+            alt=""
+            loading="lazy"
+            onError={e => { e.currentTarget.style.display = 'none' }}
+          />
+        )}
+      </div>
+      <div className="pcard-body">
+        <h3 className="pcard-title">{project.name}</h3>
+        <p className="pcard-blurb">{shortBlurb(project.excerpt)}</p>
+      </div>
+    </Link>
+  )
+}
+
+// the lab gets a wide card at the foot of the grid, over to its own page
+function HomelabCard() {
+  return (
+    <Link to="/homelab" className="pcard homelab-card" aria-label="Explore the homelab" data-cursor="read">
+      <div className="pcard-thumb">
+        <img src="/scene/homelab.webp" alt="" loading="lazy" />
+      </div>
+      <div className="pcard-body">
+        <span className="homelab-status">
+          online · since June 2023
+        </span>
+        <h3 className="pcard-title">Homelab</h3>
+        <p className="pcard-blurb">
+          The place I try every infra idea before it touches anything that
+          matters. Production-shaped operations, on a small budget, documented
+          as I go.
+        </p>
+      </div>
+    </Link>
   )
 }
 
@@ -85,7 +147,6 @@ export function ProjectCard({ project }: { project: Project }) {
         )}
         <Link to={`/projects/${project.slug}`} className="project-action project-action--primary">
           Read more
-          <span aria-hidden="true" className="arrow">→</span>
         </Link>
       </div>
     </article>

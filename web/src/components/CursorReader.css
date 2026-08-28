@@ -1,0 +1,28 @@
+/* the "view more" chip that trails the cursor over a card, in place of a read
+   button. fine pointers only; hidden on touch. */
+.cursor-read {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  padding: 8px 15px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #0b0d12;
+  background: #fff;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.6);
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.cursor-read--on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+@media (hover: hover) and (pointer: fine) {
+  [data-cursor] { cursor: none; }
+}
+@media (hover: none), (pointer: coarse) {
+  .cursor-read { display: none; }
+}
